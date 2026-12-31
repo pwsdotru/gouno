@@ -24,6 +24,13 @@ RUN fc-cache -f -r -v
 
 RUN rm -rf /var/lib/apt/lists/* /tmp/*
 
+ADD entrypoint.sh /usr/bin/entrypoint.sh
+RUN chmod +x /usr/bin/entrypoint.sh
+
 VOLUME ["/data"]
+WORKDIR "/data"
+
 EXPOSE 2002
-ENTRYPOINT ["/entry.sh"]
+
+ENTRYPOINT ["/usr/bin/entrypoint.sh"]
+
